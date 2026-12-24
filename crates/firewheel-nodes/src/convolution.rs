@@ -24,8 +24,6 @@ use firewheel_core::{
 
 /// Node configuration for [`ConvolutionNode`].
 #[derive(Debug, Clone, Copy, PartialEq)]
-#[cfg_attr(feature = "bevy", derive(bevy_ecs::prelude::Component))]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct ConvolutionNodeConfig {
     /// The number of channels in this node.
@@ -65,12 +63,9 @@ impl Default for ConvolutionNodeConfig {
 /// Convolution is often used to achieve reverb effects, but is more
 /// computationally expensive than algorithmic reverb.
 #[derive(Patch, Diff, Clone, PartialEq)]
-#[cfg_attr(feature = "bevy", derive(bevy_ecs::prelude::Component))]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct ConvolutionNode {
     /// The impulse response to use.
-    #[cfg_attr(feature = "bevy_reflect", reflect(ignore))]
     #[cfg_attr(feature = "serde", serde(skip))]
     pub impulse_response: Option<ArcGc<dyn SampleResourceF32 + Send + Sync + 'static>>,
 

@@ -1,4 +1,4 @@
-use bevy_platform::prelude::Vec;
+use alloc::vec::Vec;
 
 #[derive(Debug)]
 pub struct DelayLine {

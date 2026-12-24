@@ -1,7 +1,7 @@
 use core::num::NonZeroU32;
 
 #[cfg(not(feature = "std"))]
-use bevy_platform::prelude::Vec;
+use alloc::vec::Vec;
 
 use crate::{
     StreamInfo,
@@ -19,7 +19,6 @@ pub const DEFAULT_GAIN_SPAN: f32 = 2.0;
 
 /// The configuration for a [`SmoothedParam`]
 #[derive(Debug, Clone, Copy, PartialEq)]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct SmootherConfig {
     /// The amount of time in seconds it takes for the filter to smooth from one

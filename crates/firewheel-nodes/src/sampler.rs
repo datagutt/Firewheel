@@ -12,18 +12,18 @@ use firewheel_core::clock::{DurationSamples, DurationSeconds};
 use firewheel_core::collector::{OwnedGc, OwnedGcUnsized};
 use firewheel_core::node::{NodeError, ProcBuffers, ProcExtra, ProcStreamCtx};
 
-use bevy_platform::sync::{Arc, Mutex};
-use bevy_platform::time::Instant;
 use core::{
     num::{NonZeroU32, NonZeroUsize},
     ops::Range,
 };
 use firewheel_core::diff::{EventQueue, NotifyID, PatchError, PathBuilder, RealtimeClone};
 use smallvec::SmallVec;
+use std::sync::{Arc, Mutex};
+use std::time::Instant;
 use triple_buffer::{Input, Output};
 
 #[cfg(not(feature = "std"))]
-use bevy_platform::prelude::Box;
+use alloc::boxed::Box;
 #[cfg(not(feature = "std"))]
 use num_traits::Float;
 
@@ -65,8 +65,6 @@ pub type PlaybackID = NotifyID;
 
 /// The configuration of a [`SamplerNode`]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-#[cfg_attr(feature = "bevy", derive(bevy_ecs::prelude::Component))]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct SamplerConfig {
     /// The number of channels in this node.
@@ -99,7 +97,6 @@ impl Default for SamplerConfig {
 /// speed of a sampler node.
 #[non_exhaustive]
 #[derive(Default, Debug, Clone, Copy, PartialEq, Eq)]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum PlaybackSpeedQuality {
     #[default]
@@ -115,8 +112,6 @@ pub enum PlaybackSpeedQuality {
 ///
 /// It supports pausing, resuming, looping, and changing the playback speed.
 #[derive(Debug, Clone, Copy, Diff, Patch, PartialEq)]
-#[cfg_attr(feature = "bevy", derive(bevy_ecs::prelude::Component))]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct SamplerNode {
     /// The volume to play the sample at.
@@ -545,7 +540,6 @@ pub enum PlaybackState {
 /// Defines where the sampler should start playing from when
 /// [`SamplerNode::play`] is set to `true`.
 #[derive(Debug, Clone, Copy, PartialEq, RealtimeClone)]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum PlayFrom {
     /// When [`SamplerNode::play`] is set to `true`, the sampler will resume
@@ -622,7 +616,6 @@ impl Patch for PlayFrom {
 
 /// How many times a sample should be repeated.
 #[derive(Default, Debug, Clone, Copy, PartialEq, Eq, Diff, Patch)]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum RepeatMode {
     /// Play the sample once and then stop.

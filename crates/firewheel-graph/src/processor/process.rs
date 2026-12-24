@@ -1,7 +1,5 @@
 use arrayvec::ArrayVec;
 use audioadapter::{Adapter, AdapterMut};
-use bevy_platform::sync::{Arc, atomic::Ordering};
-use bevy_platform::time::Instant;
 use core::{num::NonZeroU32, time::Duration};
 use firewheel_core::{
     channel_config::MAX_CHANNELS,
@@ -11,6 +9,8 @@ use firewheel_core::{
     mask::{ConnectedMask, ConstantMask, MaskType, SilenceMask},
     node::{ProcBuffers, ProcInfo, ProcessStatus, StreamStatus},
 };
+use std::sync::{Arc, atomic::Ordering};
+use std::time::Instant;
 
 use crate::{
     backend::BackendProcessInfo,
@@ -720,9 +720,7 @@ fn validate_output(
 
                 #[cfg(not(feature = "std"))]
                 {
-                    *s = bevy_platform::prelude::String::from(
-                        "Non-finite number detected on audio output",
-                    );
+                    *s = alloc::string::String::from("Non-finite number detected on audio output");
                 }
             });
         }

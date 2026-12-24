@@ -1,4 +1,4 @@
-use bevy_platform::prelude::Vec;
+use alloc::vec::Vec;
 use firewheel_core::node::NodeError;
 use firewheel_core::{
     channel_config::{ChannelConfig, NonZeroChannelCount},
@@ -12,8 +12,6 @@ use smallvec::{SmallVec, smallvec};
 
 /// The configuration for a [`DelayCompensationNode`]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-#[cfg_attr(feature = "bevy", derive(bevy_ecs::prelude::Component))]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct DelayCompNodeConfig {
     /// The number of input and output channels.
@@ -37,8 +35,6 @@ impl Default for DelayCompNodeConfig {
 /// This can be used to avoid phasing issues (comb filtering) caused by
 /// parallel signal paths having differing latencies.
 #[derive(Default, Debug, Clone, Copy, PartialEq, Eq)]
-#[cfg_attr(feature = "bevy", derive(bevy_ecs::prelude::Component))]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct DelayCompensationNode;
 

@@ -27,10 +27,7 @@ use firewheel::{
 /// # Notes about ECS
 ///
 /// In order to be friendlier to ECS's (entity component systems), it is encouraged
-/// that any struct deriving this trait be POD (plain ol' data). If you want your
-/// audio node to be usable in the Bevy game engine, also derive
-/// `bevy_ecs::prelude::Component`. (You can hide this derive behind a feature flag
-/// by using `#[cfg_attr(feature = "bevy", derive(bevy_ecs::prelude::Component))]`).
+/// that any struct deriving this trait be POD (plain ol' data).
 #[derive(Diff, Patch, Debug, Clone, Copy, PartialEq)]
 pub struct FilterNode {
     /// The cutoff frequency in hertz in the range `[20.0, 20_000.0]`.

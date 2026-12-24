@@ -1,7 +1,3 @@
-use bevy_platform::sync::{
-    Arc,
-    atomic::{AtomicU32, Ordering},
-};
 use firewheel_core::{
     StreamInfo,
     atomic_float::AtomicF32,
@@ -13,6 +9,10 @@ use firewheel_core::{
         AudioNode, AudioNodeInfo, AudioNodeProcessor, ConstructProcessorContext, EmptyConfig,
         ProcBuffers, ProcExtra, ProcInfo, ProcStreamCtx, ProcessStatus,
     },
+};
+use std::sync::{
+    Arc,
+    atomic::{AtomicU32, Ordering},
 };
 
 use firewheel_core::node::NodeError;
@@ -26,8 +26,6 @@ use num_traits::Float;
 /// algorithm using a sliding window.) But it should be good enough for games that
 /// simply wish to react to player audio.
 #[derive(Debug, Diff, Patch, Clone, Copy, PartialEq)]
-#[cfg_attr(feature = "bevy", derive(bevy_ecs::prelude::Component))]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct FastRmsNode {
     /// The size of the window used for measuring the RMS value.

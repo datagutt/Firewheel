@@ -1,7 +1,6 @@
 #[cfg(not(feature = "std"))]
 use num_traits::Float;
 
-use bevy_platform::sync::{Arc, atomic::Ordering};
 use firewheel_core::node::NodeError;
 use firewheel_core::{
     atomic_float::AtomicF32,
@@ -14,11 +13,10 @@ use firewheel_core::{
         ProcBuffers, ProcExtra, ProcInfo, ProcessStatus,
     },
 };
+use std::sync::{Arc, atomic::Ordering};
 
 /// The configuration for a [`PeakMeterSmoother`]
 #[derive(Debug, Clone, Copy, PartialEq)]
-#[cfg_attr(feature = "bevy", derive(bevy_ecs::prelude::Component))]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct PeakMeterSmootherConfig {
     /// The rate of decay in seconds.
@@ -167,8 +165,6 @@ pub type PeakMeterStereoNode = PeakMeterNode<2>;
 /// A node that calculates the peak amplitude of a signal, and then sends that value
 /// to [`PeakMeterState`].
 #[derive(Diff, Patch, Debug, Clone, Copy, PartialEq, Eq)]
-#[cfg_attr(feature = "bevy", derive(bevy_ecs::prelude::Component))]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct PeakMeterNode<const NUM_CHANNELS: usize = 2> {
     pub enabled: bool,

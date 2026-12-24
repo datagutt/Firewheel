@@ -1,6 +1,6 @@
-use bevy_platform::time::Instant;
 use core::time::Duration;
 use firewheel_core::node::StreamStatus;
+use std::time::Instant;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct BackendProcessInfo {

@@ -1,7 +1,7 @@
 use core::ops::Range;
 
 #[cfg(not(feature = "std"))]
-use bevy_platform::prelude::Vec;
+use alloc::vec::Vec;
 
 use arrayvec::ArrayVec;
 use firewheel_core::{

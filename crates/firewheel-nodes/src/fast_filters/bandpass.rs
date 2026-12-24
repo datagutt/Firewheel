@@ -28,8 +28,6 @@ pub type FastBandpassStereoNode = FastBandpassNode<2>;
 /// A simple single-pole IIR bandpass filter node that is computationally
 /// efficient
 #[derive(Diff, Patch, Debug, Clone, Copy, PartialEq)]
-#[cfg_attr(feature = "bevy", derive(bevy_ecs::prelude::Component))]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct FastBandpassNode<const CHANNELS: usize = 2> {
     /// The cutoff frequency in hertz in the range `[20.0, 20480.0]`.

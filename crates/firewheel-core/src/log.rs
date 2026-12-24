@@ -1,12 +1,11 @@
-use bevy_platform::sync::Arc;
 use core::sync::atomic::{AtomicBool, Ordering};
 use ringbuf::traits::{Consumer, Observer, Producer, Split};
+use std::sync::Arc;
 
 #[cfg(not(feature = "std"))]
-use bevy_platform::prelude::String;
+use alloc::string::String;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct RealtimeLoggerConfig {
     /// The capacity of each message slot. This determines the maximum length a

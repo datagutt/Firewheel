@@ -1,5 +1,9 @@
 #![cfg_attr(not(feature = "std"), no_std)]
 
+// Locks, clocks and hash maps come from std (this fork has no bevy_platform to fall back on).
+#[cfg(not(feature = "std"))]
+compile_error!("this fork of Firewheel needs the `std` feature");
+
 pub mod backend;
 mod context;
 pub mod error;
@@ -20,14 +24,14 @@ extern crate alloc;
 mod tests {
     use crate::{backend::BackendProcessInfo, processor::FirewheelProcessor};
     use audioadapter_buffers::direct::InterleavedSlice;
-    use bevy_platform::sync::{
-        Arc,
-        atomic::{AtomicBool, Ordering},
-    };
     use core::{num::NonZeroU32, time::Duration};
     use firewheel_core::node::{
         AudioNode, AudioNodeInfo, AudioNodeProcessor, ConstructProcessorContext, EmptyConfig,
         NodeError, StreamStatus,
+    };
+    use std::sync::{
+        Arc,
+        atomic::{AtomicBool, Ordering},
     };
 
     use super::*;

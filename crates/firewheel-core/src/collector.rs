@@ -47,12 +47,10 @@ use core::{
     ptr::NonNull,
 };
 
-use bevy_platform::{
-    prelude::{Box, Vec},
-    sync::{
-        Arc, Mutex,
-        atomic::{AtomicBool, Ordering},
-    },
+use alloc::{boxed::Box, vec::Vec};
+use std::sync::{
+    Arc, Mutex,
+    atomic::{AtomicBool, Ordering},
 };
 
 struct CollectorState {

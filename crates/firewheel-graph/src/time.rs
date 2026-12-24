@@ -1,4 +1,4 @@
-use bevy_platform::time::Instant;
+use std::time::Instant;
 
 /// Return [`Instant::now`] in contexts where it's available.
 ///
@@ -10,14 +10,14 @@ pub fn now() -> Option<Instant> {
         target_family = "wasm",
         target_feature = "atomics"
     ))]
-    return is_not_worklet().then(|| bevy_platform::time::Instant::now());
+    return is_not_worklet().then(|| std::time::Instant::now());
 
     #[cfg(not(all(
         feature = "wasm-bindgen",
         target_arch = "wasm32",
         target_feature = "atomics"
     )))]
-    return Some(bevy_platform::time::Instant::now());
+    return Some(std::time::Instant::now());
 }
 
 #[cfg(all(

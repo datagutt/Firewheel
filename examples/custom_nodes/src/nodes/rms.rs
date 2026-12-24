@@ -1,12 +1,6 @@
 //! A simple node that demonstrates having a handle with shared state for
 //! sending data back to the user.
 
-// The use of `bevy_platform` is optional, but it is recommended for better
-// compatibility with webassembly, no_std, and platforms without 64 bit atomics.
-use bevy_platform::sync::{
-    atomic::{AtomicU32, Ordering},
-    Arc,
-};
 use firewheel::node::NodeError;
 use firewheel::{
     atomic_float::AtomicF32,
@@ -18,6 +12,10 @@ use firewheel::{
         ProcBuffers, ProcExtra, ProcInfo, ProcStreamCtx, ProcessStatus,
     },
     StreamInfo,
+};
+use std::sync::{
+    atomic::{AtomicU32, Ordering},
+    Arc,
 };
 
 #[derive(Debug)]
@@ -33,10 +31,7 @@ struct SharedState {
 // # Notes about ECS
 //
 // In order to be friendlier to ECS's (entity component systems), it is encouraged
-// that any struct deriving this trait be POD (plain ol' data). If you want your
-// audio node to be usable in the Bevy game engine, also derive
-// `bevy_ecs::prelude::Component`. (You can hide this derive behind a feature flag
-// by using `#[cfg_attr(feature = "bevy", derive(bevy_ecs::prelude::Component))]`).
+// that any struct deriving this trait be POD (plain ol' data).
 //
 // To keep this struct POD, this example makes use of the "custom state" API to
 // send the rms value from the processor to the user.

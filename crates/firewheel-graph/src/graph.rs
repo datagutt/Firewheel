@@ -5,14 +5,14 @@ use core::hash::Hash;
 #[cfg(not(feature = "std"))]
 use alloc::string::ToString;
 #[cfg(not(feature = "std"))]
-use bevy_platform::prelude::{Box, Vec};
+use alloc::{boxed::Box, vec::Vec};
 
-use bevy_platform::collections::HashMap;
 use firewheel_core::StreamInfo;
 use firewheel_core::channel_config::{ChannelConfig, ChannelCount};
 use firewheel_core::event::NodeEvent;
 use firewheel_core::node::{ConstructProcessorContext, NodeError, UpdateContext};
 use smallvec::SmallVec;
+use std::collections::HashMap;
 use thunderdome::Arena;
 
 use crate::FirewheelConfig;

@@ -10,7 +10,7 @@ use core::{
 };
 
 #[cfg(not(feature = "std"))]
-use bevy_platform::prelude::Vec;
+use alloc::vec::Vec;
 
 use crate::collector::ArcGc;
 
@@ -72,8 +72,7 @@ impl<T: SampleResource + Send + Sync + 'static> From<T>
 {
     fn from(value: T) -> Self {
         ArcGc::new_unsized(|| {
-            bevy_platform::sync::Arc::new(value)
-                as bevy_platform::sync::Arc<dyn SampleResource + Send + Sync + 'static>
+            std::sync::Arc::new(value) as std::sync::Arc<dyn SampleResource + Send + Sync + 'static>
         })
     }
 }
@@ -83,8 +82,8 @@ impl<T: SampleResourceF32 + Send + Sync + 'static> From<T>
 {
     fn from(value: T) -> Self {
         ArcGc::new_unsized(|| {
-            bevy_platform::sync::Arc::new(value)
-                as bevy_platform::sync::Arc<dyn SampleResourceF32 + Send + Sync + 'static>
+            std::sync::Arc::new(value)
+                as std::sync::Arc<dyn SampleResourceF32 + Send + Sync + 'static>
         })
     }
 }
@@ -99,8 +98,7 @@ pub struct InterleavedResourceF32 {
 impl InterleavedResourceF32 {
     pub fn into_dyn_resource(self) -> ArcGc<dyn SampleResource + Send + Sync + 'static> {
         ArcGc::new_unsized(|| {
-            bevy_platform::sync::Arc::new(self)
-                as bevy_platform::sync::Arc<dyn SampleResource + Send + Sync + 'static>
+            std::sync::Arc::new(self) as std::sync::Arc<dyn SampleResource + Send + Sync + 'static>
         })
     }
 }

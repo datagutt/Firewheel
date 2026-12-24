@@ -8,7 +8,7 @@ use firewheel_core::{
 };
 
 #[cfg(not(feature = "std"))]
-use bevy_platform::prelude::Box;
+use alloc::boxed::Box;
 
 /// A source of audio samples for a [`SamplerNode`](super::SamplerNode).
 pub enum SamplerNodeResource {

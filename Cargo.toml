@@ -108,14 +108,6 @@ freeverb_node = ["firewheel-nodes/freeverb"]
 convolution_node = ["firewheel-nodes/convolution"]
 # Enables the FastRmsNode for measuring loudness
 fast_rms_node = ["firewheel-nodes/fast_rms"]
-# Enables `Component` derive macros for node parameters
-bevy = ["firewheel-nodes/bevy", "firewheel-core/bevy"]
-# Enables `Reflect` derive macros for types
-bevy_reflect = [
-    "firewheel-nodes/bevy_reflect",
-    "firewheel-core/bevy_reflect",
-    "firewheel-graph/bevy_reflect",
-]
 # Enables wasm-bindgen for dependencies
 wasm-bindgen = ["firewheel-cpal/wasm-bindgen", "firewheel-graph/wasm-bindgen"]
 # Enables `glam::Vec2` and `glam::Vec3` parameter derives for glam 0.29.
@@ -194,11 +186,6 @@ arrayvec = { version = "0.7", default-features = false }
 bitflags = "2"
 thunderdome = { version = "0.6", default-features = false }
 firewheel-macros = { path = "crates/firewheel-macros", version = "0.15.0" }
-bevy_platform = { version = "0.20.0", default-features = false, features = [
-    "alloc",
-] }
-bevy_ecs = { version = "0.20.0", default-features = false }
-bevy_reflect = { version = "0.20.0", default-features = false }
 fixed-resample = { version = "0.13.0", default-features = false }
 symphonium = { version = "0.13.0", default-features = false, features = [
     "decode-native",

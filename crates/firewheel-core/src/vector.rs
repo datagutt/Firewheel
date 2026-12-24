@@ -1,7 +1,6 @@
 /// A simple two-dimensional vector type.
 #[repr(C)]
 #[derive(Default, Debug, Clone, Copy, PartialEq, PartialOrd)]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct Vec2 {
     pub x: f32,
@@ -19,7 +18,6 @@ impl Vec2 {
 /// A simple three-dimensional vector type.
 #[repr(C)]
 #[derive(Default, Debug, Clone, Copy, PartialEq, PartialOrd)]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct Vec3 {
     pub x: f32,

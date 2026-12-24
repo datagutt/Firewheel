@@ -20,8 +20,6 @@ use firewheel_core::{
 
 /// A node that applies volume and panning to a stereo signal
 #[derive(Diff, Patch, Debug, Clone, Copy, PartialEq)]
-#[cfg_attr(feature = "bevy", derive(bevy_ecs::prelude::Component))]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct VolumePanNode {
     /// The overall volume

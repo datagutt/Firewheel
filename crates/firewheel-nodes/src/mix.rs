@@ -20,8 +20,6 @@ use firewheel_core::{
 
 /// The configuration for a [`MixNode`]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-#[cfg_attr(feature = "bevy", derive(bevy_ecs::prelude::Component))]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct MixNodeConfig {
     /// The number of input channels for a single input. This will also be
@@ -46,8 +44,6 @@ impl Default for MixNodeConfig {
 /// The first half of the inputs are the first signal, and the second half are the
 /// second signal.
 #[derive(Diff, Patch, Debug, Clone, Copy, PartialEq)]
-#[cfg_attr(feature = "bevy", derive(bevy_ecs::prelude::Component))]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct MixNode {
     /// The overall volume

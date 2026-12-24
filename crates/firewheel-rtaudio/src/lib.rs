@@ -1,5 +1,4 @@
 use audioadapter_buffers::direct::InterleavedSlice;
-use bevy_platform::sync::{Mutex, OnceLock};
 use core::{num::NonZeroU32, time::Duration};
 use firewheel_core::node::StreamStatus;
 use firewheel_graph::{
@@ -14,6 +13,7 @@ use std::sync::{
     atomic::{AtomicBool, Ordering},
     mpsc,
 };
+use std::sync::{Mutex, OnceLock};
 
 pub use rtaudio;
 

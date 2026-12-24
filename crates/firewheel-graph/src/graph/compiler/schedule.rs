@@ -16,7 +16,7 @@ use crate::processor::profiling::ProfilerHeapData;
 use super::{InsertedSum, NodeID};
 
 #[cfg(not(feature = "std"))]
-use bevy_platform::prelude::{Box, Vec, vec};
+use alloc::{boxed::Box, vec, vec::Vec};
 
 /// A special scheduled node that has zero inputs and outputs. It
 /// processes before all other nodes in the graph.
@@ -935,9 +935,9 @@ mod tests {
             dummy_node::{DummyNode, DummyNodeConfig},
         },
     };
-    use bevy_platform::collections::HashSet;
     use firewheel_core::channel_config::{ChannelConfig, ChannelCount};
     use firewheel_core::node::NodeError;
+    use std::collections::HashSet;
 
     use super::*;
 

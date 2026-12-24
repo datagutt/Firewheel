@@ -18,9 +18,6 @@ all-features = true
 [features]
 default = ["std"]
 std = [
-    "bevy_ecs?/std",
-    "bevy_platform/std",
-    "bevy_reflect?/std",
     "num-traits/std",
     "firewheel-core/std",
 ]
@@ -87,24 +84,17 @@ freeverb = []
 convolution = ["dep:fft-convolver"]
 # Enables the FastRmsNode for measuring loudness
 fast_rms = []
-# Enables `Component` derive macros
-bevy = ["dep:bevy_ecs", "firewheel-core/bevy"]
-# Enables `Reflect` derive macros
-bevy_reflect = ["dep:bevy_reflect", "firewheel-core/bevy_reflect"]
 # Enables serde derives for types
 serde = ["dep:serde", "firewheel-core/serde"]
 
 [dependencies]
 firewheel-core = { path = "../firewheel-core", version = "0.15.0", default-features = false }
-bevy_platform.workspace = true
 num-traits.workspace = true
 smallvec = { workspace = true, optional = true }
 fixed-resample = { workspace = true, features = [
     "fft-resampler",
     "channel",
 ], optional = true }
-bevy_ecs = { workspace = true, optional = true }
-bevy_reflect = { workspace = true, optional = true }
 serde = { workspace = true, optional = true }
 fft-convolver = { version = "0.4.0", optional = true }
 triple_buffer = { workspace = true, optional = true }

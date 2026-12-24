@@ -8,7 +8,6 @@ use std::sync::{
 use audioadapter_buffers::direct::InterleavedSlice;
 pub use cpal;
 
-use bevy_platform::time::Instant;
 pub use cpal::{DeviceId, HostId};
 use cpal::{
     SampleFormat,
@@ -22,6 +21,7 @@ use firewheel_graph::{
     processor::FirewheelProcessor,
 };
 use fixed_resample::{ReadStatus, ResamplingChannelConfig, ResamplingProd};
+use std::time::Instant;
 
 #[cfg(all(feature = "log", not(feature = "tracing")))]
 use log::{error, info, warn};
@@ -1130,7 +1130,7 @@ impl OutputCallback {
     }
 
     fn callback(&mut self, output: &mut [f32], info: &cpal::OutputCallbackInfo) {
-        let process_timestamp = bevy_platform::time::Instant::now();
+        let process_timestamp = std::time::Instant::now();
 
         let frames = output.len() / self.num_out_channels;
 
@@ -1166,7 +1166,7 @@ impl OutputCallback {
         // It appears that for some reason, both Windows and Linux will sometimes return a timestamp which
         // has a value less than the previous timestamp. I am unsure if this is a bug with the APIs, a bug
         // with CPAL, or I'm just misunderstaning how the timestamps are supposed to be used. Either way,
-        // it is disabled for now and `bevy_platform::time::Instance::now()` is being used as a workaround above.
+        // it is disabled for now and `std::time::Instance::now()` is being used as a workaround above.
         //
         // let (internal_clock_secs, underflow) = if let Some(instant) =
         //     &self.first_internal_clock_instant

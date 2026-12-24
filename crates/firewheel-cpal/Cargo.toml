@@ -34,5 +34,4 @@ thiserror.workspace = true
 fixed-resample = { workspace = true, features = [
   "channel",
 ] }
-bevy_platform = { workspace = true, features = ["std"] }
 audioadapter-buffers = { workspace = true, features = ["std"] }

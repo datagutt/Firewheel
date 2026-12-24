@@ -1,9 +1,9 @@
 #[cfg(not(feature = "std"))]
 use num_traits::Float;
 
-use bevy_platform::time::Instant;
 use core::num::NonZeroU32;
 use core::ops::{Add, AddAssign, Div, DivAssign, Mul, MulAssign, Sub, SubAssign};
+use std::time::Instant;
 
 #[cfg(feature = "scheduled_events")]
 use crate::node::ProcInfo;
@@ -16,7 +16,6 @@ pub use transport::*;
 /// When a particular audio event should occur.
 #[cfg(feature = "scheduled_events")]
 #[derive(Debug, Clone, Copy, PartialEq)]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum EventInstant {
     /// The event should happen when the clock reaches the given time in
@@ -153,7 +152,6 @@ impl From<InstantMusical> for EventInstant {
 /// An absolute audio clock instant in units of seconds.
 #[repr(transparent)]
 #[derive(Default, Debug, Clone, Copy, PartialEq, PartialOrd)]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct InstantSeconds(pub f64);
 
@@ -202,7 +200,6 @@ impl InstantSeconds {
 /// An audio clock duration in units of seconds.
 #[repr(transparent)]
 #[derive(Default, Debug, Clone, Copy, PartialEq, PartialOrd)]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct DurationSeconds(pub f64);
 
@@ -337,7 +334,6 @@ impl From<DurationSeconds> for f64 {
 /// An absolute audio clock instant in units of samples (in a single channel of audio).
 #[repr(transparent)]
 #[derive(Default, Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct InstantSamples(pub i64);
 
@@ -404,7 +400,6 @@ impl InstantSamples {
 /// An audio clock duration in units of samples (in a single channel of audio).
 #[repr(transparent)]
 #[derive(Default, Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct DurationSamples(pub i64);
 
@@ -575,7 +570,6 @@ impl From<DurationSamples> for i64 {
 
 /// An absolute audio clock instant in units of musical beats.
 #[derive(Default, Debug, Clone, Copy, PartialEq, PartialOrd)]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[cfg(feature = "musical_transport")]
 pub struct InstantMusical(pub f64);
@@ -617,7 +611,6 @@ impl InstantMusical {
 /// An audio clock duration in units of musical beats.
 #[repr(transparent)]
 #[derive(Default, Debug, Clone, Copy, PartialEq, PartialOrd)]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[cfg(feature = "musical_transport")]
 pub struct DurationMusical(pub f64);

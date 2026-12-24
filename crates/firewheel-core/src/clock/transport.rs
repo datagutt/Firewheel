@@ -1,8 +1,8 @@
 mod dynamic_transport;
 mod static_transport;
 
-use bevy_platform::prelude::Vec;
-use bevy_platform::sync::Arc;
+use alloc::vec::Vec;
+use std::sync::Arc;
 
 use core::{fmt::Debug, num::NonZeroU32, ops::Range};
 
@@ -15,7 +15,6 @@ use crate::{
 };
 
 #[derive(Debug, Clone, PartialEq)]
-#[cfg_attr(feature = "bevy", derive(bevy_ecs::prelude::Component))]
 pub enum MusicalTransport {
     /// A musical transport with a single static tempo in beats per minute.
     Static(StaticTransport),
@@ -331,7 +330,6 @@ impl Default for TransportSpeed {
 
 /// The state of the musical transport in a Firewheel context.
 #[derive(Debug, Clone, PartialEq)]
-#[cfg_attr(feature = "bevy", derive(bevy_ecs::prelude::Component))]
 pub struct TransportState {
     /// The current musical transport.
     pub transport: Option<MusicalTransport>,

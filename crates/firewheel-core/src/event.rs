@@ -1,7 +1,7 @@
 use core::any::Any;
 
 #[cfg(not(feature = "std"))]
-use bevy_platform::prelude::{Box, Vec};
+use alloc::{boxed::Box, vec::Vec};
 
 use crate::{
     clock::{DurationSamples, DurationSeconds, InstantSamples, InstantSeconds},

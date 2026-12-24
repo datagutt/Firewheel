@@ -1,7 +1,7 @@
-use bevy_platform::time::Instant;
+use std::time::Instant;
 
 #[cfg(all(feature = "node_profiling", not(feature = "std")))]
-use bevy_platform::prelude::Vec;
+use alloc::vec::Vec;
 
 use crate::context::FirewheelBitFlags;
 use crate::graph::CompiledSchedule;

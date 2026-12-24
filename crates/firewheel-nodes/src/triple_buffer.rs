@@ -1,4 +1,3 @@
-use bevy_platform::sync::{Arc, Mutex, MutexGuard};
 use core::num::{NonZeroU32, NonZeroUsize};
 use firewheel_core::node::NodeError;
 use firewheel_core::{
@@ -12,14 +11,13 @@ use firewheel_core::{
         ProcExtra, ProcInfo, ProcStreamCtx, ProcessStatus,
     },
 };
+use std::sync::{Arc, Mutex, MutexGuard};
 
 #[cfg(not(feature = "std"))]
 use num_traits::Float;
 
 /// The configuration of a [`TripleBufferNode`]
 #[derive(Debug, Clone, Copy, PartialEq)]
-#[cfg_attr(feature = "bevy", derive(bevy_ecs::prelude::Component))]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct TripleBufferConfig {
     /// The number of channels
@@ -39,8 +37,6 @@ impl Default for TripleBufferConfig {
 
 /// The window size for a [`TripleBufferNode`]
 #[derive(Debug, Clone, Copy, PartialEq)]
-#[cfg_attr(feature = "bevy", derive(bevy_ecs::prelude::Component))]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum WindowSize {
     /// Use the capacity in units of samples (of a single channel
@@ -96,8 +92,6 @@ impl Patch for WindowSize {
 /// thread. Useful for cases where you only care about the latest data
 /// in the buffer, such as for creating visualizers.
 #[derive(Default, Diff, Patch, Debug, Clone, Copy, PartialEq)]
-#[cfg_attr(feature = "bevy", derive(bevy_ecs::prelude::Component))]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct TripleBufferNode {
     /// The window size (the number of frames in each channel in the output buffer)

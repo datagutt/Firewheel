@@ -115,7 +115,7 @@
 //! types.
 //! ```
 //! use firewheel_core::{collector::ArcGc, diff::{Diff, Patch}};
-//! use bevy_platform::sync::atomic::AtomicUsize;
+//! use std::sync::atomic::AtomicUsize;
 //!
 //! #[derive(Diff, Patch)]
 //! struct MultiParadigm {
@@ -201,10 +201,10 @@
 //! However, if your invariants are safety-critical, you _must_
 //! implement [`Patch`] manually.
 
-use bevy_platform::sync::Arc;
+use std::sync::Arc;
 
 #[cfg(not(feature = "std"))]
-use bevy_platform::prelude::Vec;
+use alloc::vec::Vec;
 
 use crate::{
     collector::ArcGc,

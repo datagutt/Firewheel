@@ -41,9 +41,6 @@ all-features = true
 default = ["std"]
 std = [
     "arrayvec/std",
-    "bevy_ecs?/std",
-    "bevy_platform/std",
-    "bevy_reflect?/std",
     "glam-29?/std",
     "glam-30?/std",
     "glam-31?/std",
@@ -87,10 +84,6 @@ scheduled_events = []
 # can still schedule musical events for your node even if you have this
 # feature disabled in your library.
 musical_transport = ["scheduled_events"]
-# Enables `Component` derives for parameters.
-bevy = ["dep:bevy_ecs"]
-# Enables `Reflect` derives for core types.
-bevy_reflect = ["dep:bevy_reflect"]
 # Enables `glam::Vec2` and `glam::Vec3` parameter derives for glam 0.29.
 glam-29 = ["dep:glam-29"]
 # Enables `glam::Vec2` and `glam::Vec3` parameter derives for glam 0.30.
@@ -112,12 +105,9 @@ arrayvec.workspace = true
 bitflags.workspace = true
 thunderdome.workspace = true
 smallvec.workspace = true
-bevy_platform.workspace = true
 thiserror.workspace = true
 ringbuf.workspace = true
 num-traits.workspace = true
-bevy_ecs = { workspace = true, optional = true }
-bevy_reflect = { workspace = true, optional = true }
 audioadapter.workspace = true
 audioadapter-buffers.workspace = true
 audioadapter-sample.workspace = true
@@ -126,7 +116,7 @@ glam-30 = { package = "glam", version = "0.30", default-features = false, option
 glam-31 = { package = "glam", version = "0.31", default-features = false, optional = true }
 glam-32 = { package = "glam", version = "0.32", default-features = false, optional = true }
 glam-33 = { package = "glam", version = "0.33", default-features = false, optional = true }
-# TODO: Remove this once `bevy_platform` exposes the atomic float types from `portable-atomic`.
+# Provides the atomic float types.
 portable-atomic = { version = "1", default-features = false, features = [
     "fallback",
     "float",

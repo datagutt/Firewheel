@@ -1,7 +1,7 @@
 use core::num::NonZeroU32;
 
 #[cfg(not(feature = "std"))]
-use bevy_platform::prelude::Box;
+use alloc::boxed::Box;
 
 use firewheel_core::{
     clock::{

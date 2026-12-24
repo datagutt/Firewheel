@@ -1,16 +1,16 @@
 use audioadapter::{Adapter, AdapterMut};
-use bevy_platform::sync::{
+use core::num::NonZeroU32;
+use ringbuf::traits::Producer;
+use std::sync::{
     Arc,
     atomic::{AtomicBool, Ordering},
 };
-use core::num::NonZeroU32;
-use ringbuf::traits::Producer;
 use thunderdome::Arena;
 
 #[cfg(not(feature = "std"))]
-use bevy_platform::prelude::{Box, Vec};
+use alloc::{boxed::Box, vec::Vec};
 
-use bevy_platform::time::Instant;
+use std::time::Instant;
 
 use firewheel_core::{
     StreamInfo,
@@ -108,8 +108,6 @@ impl FirewheelProcessor {
 
         inner.stream_stopped();
 
-        // TODO: Remove this feature gate once `bevy_platform` implements `thread::panicking()`.
-        #[cfg(feature = "std")]
         if std::thread::panicking() {
             inner.poisoned = true;
         }
@@ -297,7 +295,6 @@ impl Default for SharedClock {
 
 /// How to handle event buffers on the audio thread running out of space.
 #[derive(Default, Debug, Clone, Copy, PartialEq, PartialOrd)]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum BufferOutOfSpaceMode {
     #[default]

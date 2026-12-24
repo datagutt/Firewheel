@@ -1,5 +1,11 @@
 #![cfg_attr(not(feature = "std"), no_std)]
 
+// Locks, clocks and hash maps come from std (this fork has no bevy_platform to fall back on).
+#[cfg(not(feature = "std"))]
+compile_error!("this fork of Firewheel needs the `std` feature");
+
+extern crate alloc;
+
 #[cfg(feature = "beep_test")]
 pub mod beep_test;
 

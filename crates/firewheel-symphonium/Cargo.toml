@@ -21,4 +21,3 @@ log = ["symphonium/log"]
 [dependencies]
 firewheel-core = { path = "../firewheel-core", version = "0.15.0", default-features = false, features = ["std"] }
 symphonium.workspace = true
-bevy_platform.workspace = true

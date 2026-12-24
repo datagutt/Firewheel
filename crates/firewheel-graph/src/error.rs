@@ -5,7 +5,7 @@ use firewheel_core::{
 };
 
 #[cfg(not(feature = "std"))]
-use bevy_platform::prelude::String;
+use alloc::string::String;
 
 /// An error occurred while attempting to add an edge to the graph.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]

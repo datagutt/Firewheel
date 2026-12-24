@@ -5,7 +5,7 @@ use core::f32::consts::FRAC_PI_2;
 use core::{num::NonZeroU32, ops::Range};
 
 #[cfg(not(feature = "std"))]
-use bevy_platform::prelude::Vec;
+use alloc::vec::Vec;
 
 /// A struct used to declick audio signals using crossfading.
 ///
@@ -470,7 +470,6 @@ impl Declicker {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum DeclickFadeCurve {
     /// Linear fade.

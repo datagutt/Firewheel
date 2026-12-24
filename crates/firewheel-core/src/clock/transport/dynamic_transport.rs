@@ -1,7 +1,7 @@
 use core::cmp::Ordering;
 use core::num::NonZeroU32;
 
-use bevy_platform::prelude::Vec;
+use alloc::vec::Vec;
 
 use crate::clock::{
     DurationMusical, DurationSeconds, InstantMusical, InstantSamples, InstantSeconds,
@@ -9,7 +9,6 @@ use crate::clock::{
 };
 
 #[derive(Debug, Clone, Copy, PartialEq)]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct TransportKeyframe {
     /// The beats per minute of this keyframe.

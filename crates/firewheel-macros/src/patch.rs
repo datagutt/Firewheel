@@ -1,4 +1,3 @@
-use bevy_macro_utils::fq_std::FQResult;
 use proc_macro::TokenStream;
 use proc_macro2::TokenStream as TokenStream2;
 use quote::{format_ident, quote, quote_spanned};
@@ -94,7 +93,7 @@ pub fn derive_patch(input: TokenStream) -> syn::Result<TokenStream2> {
             fn patch(
                 data: &#firewheel_path::event::ParamData,
                 path: &[u32]
-            ) -> #FQResult<Self::Patch, #diff_path::PatchError> {
+            ) -> ::core::result::Result<Self::Patch, #diff_path::PatchError> {
                 #patch_body
             }
 
@@ -175,7 +174,7 @@ impl PatchOutput {
         let patch_body = quote! {
             match path {
                 #(#patch_arms,)*
-                _ => #FQResult::Err(#diff_path::PatchError::InvalidPath),
+                _ => ::core::result::Result::Err(#diff_path::PatchError::InvalidPath),
             }
         };
 
@@ -231,7 +230,7 @@ impl PatchOutput {
                 let index: u32 = data.try_into()?;
                 match index {
                     #(#patch_arms,)*
-                    _ => #FQResult::Err(#diff_path::PatchError::InvalidData),
+                    _ => ::core::result::Result::Err(#diff_path::PatchError::InvalidData),
                 }
             };
 

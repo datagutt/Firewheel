@@ -1,7 +1,3 @@
-use bevy_platform::sync::{
-    Arc,
-    atomic::{AtomicBool, Ordering},
-};
 use core::cell::RefCell;
 use core::error::Error;
 use core::num::NonZeroU32;
@@ -22,19 +18,23 @@ use firewheel_core::{
 };
 use ringbuf::traits::{Consumer, Producer, Split};
 use smallvec::SmallVec;
+use std::sync::{
+    Arc,
+    atomic::{AtomicBool, Ordering},
+};
 
 #[cfg(not(feature = "std"))]
 use num_traits::Float;
 
 #[cfg(feature = "scheduled_events")]
-use bevy_platform::time::Instant;
-#[cfg(feature = "scheduled_events")]
 use firewheel_core::clock::{AudioClock, DurationSeconds};
+#[cfg(feature = "scheduled_events")]
+use std::time::Instant;
 
 #[cfg(all(not(feature = "std"), feature = "musical_transport"))]
-use bevy_platform::prelude::Box;
+use alloc::boxed::Box;
 #[cfg(not(feature = "std"))]
-use bevy_platform::prelude::Vec;
+use alloc::vec::Vec;
 
 use crate::{
     error::{
@@ -74,7 +74,6 @@ pub struct ActivateInfo {
 
 /// The configuration of a Firewheel context.
 #[derive(Debug, Clone, Copy, PartialEq)]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct FirewheelConfig {
     /// The number of input channels in the audio graph.
@@ -185,7 +184,6 @@ impl Default for FirewheelConfig {
 /// Unlike [`FirewheelConfig`], these flags can be changed after the context has
 /// been created.
 #[derive(Default, Debug, Clone, Copy, PartialEq, Eq)]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct FirewheelFlags {
     /// Hard clip all samples in the final output buffer to the range `[-1.0, 1.0]`.
@@ -570,14 +568,14 @@ impl FirewheelContext {
     pub fn deactivate_blocking(&mut self, timeout: Duration) -> Result<(), DeactivateError> {
         self.request_deactivate();
 
-        let now = bevy_platform::time::Instant::now();
+        let now = std::time::Instant::now();
 
         while self.is_active() {
             if now.elapsed() > timeout {
                 return Err(DeactivateError::TimedOut);
             }
 
-            bevy_platform::thread::sleep(core::time::Duration::from_millis(1));
+            std::thread::sleep(core::time::Duration::from_millis(1));
         }
 
         Ok(())

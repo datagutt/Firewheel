@@ -10,9 +10,9 @@ use core::{any::Any, fmt::Debug, hash::Hash, num::NonZeroU32};
 use std::collections::hash_map::{Entry, HashMap};
 
 #[cfg(not(feature = "std"))]
-use bevy_platform::collections::hash_map::{Entry, HashMap};
+use alloc::{boxed::Box, vec::Vec};
 #[cfg(not(feature = "std"))]
-use bevy_platform::prelude::{Box, Vec};
+use std::collections::hash_map::{Entry, HashMap};
 
 use crate::dsp::buffer::ConstSequentialBuffer;
 use crate::dsp::volume::is_buffer_silent;
@@ -34,8 +34,6 @@ use crate::clock::{InstantMusical, MusicalTransport};
 
 /// A globally unique identifier for a node.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
-#[cfg_attr(feature = "bevy_reflect", reflect(opaque))]
 pub struct NodeID(pub thunderdome::Index);
 
 impl NodeID {
@@ -219,10 +217,7 @@ pub struct AudioNodeInfoInner {
 /// # Notes about ECS
 ///
 /// In order to be friendlier to ECS's (entity component systems), it is encouraged
-/// that any struct deriving this trait be POD (plain ol' data). If you want your
-/// audio node to be usable in the Bevy game engine, also derive
-/// `bevy_ecs::prelude::Component`. (You can hide this derive behind a feature flag
-/// by using `#[cfg_attr(feature = "bevy", derive(bevy_ecs::prelude::Component))]`).
+/// that any struct deriving this trait be POD (plain ol' data).
 ///
 /// # Audio Node Lifecycle
 ///
@@ -414,8 +409,6 @@ impl<'a> UpdateContext<'a> {
 /// Bevy's `Component` trait, making the
 /// [`AudioNode`] implementor trivially Bevy-compatible.
 #[derive(Debug, Default, Clone, Copy, PartialEq)]
-#[cfg_attr(feature = "bevy", derive(bevy_ecs::prelude::Component))]
-#[cfg_attr(feature = "bevy_reflect", derive(bevy_reflect::Reflect))]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct EmptyConfig;
 

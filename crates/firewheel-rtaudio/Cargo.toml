@@ -30,7 +30,6 @@ firewheel-graph = { path = "../firewheel-graph", version = "0.15.0", default-fea
 thiserror.workspace = true
 tracing = { workspace = true, optional = true }
 log = { workspace = true, optional = true }
-bevy_platform = { workspace = true, features = ["std"] }
 rtaudio = { version = "0.8.0", default-features = false }
 serde = { workspace = true, optional = true }
 audioadapter-buffers = { workspace = true, features = ["std"] }

@@ -4,7 +4,7 @@ use super::{Diff, EventQueue, Patch, PatchError, PathBuilder};
 use crate::event::ParamData;
 
 #[cfg(not(feature = "std"))]
-use bevy_platform::prelude::{Box, Vec};
+use alloc::{boxed::Box, vec::Vec};
 
 macro_rules! sequence_diff {
     ($gen:ident, $ty:ty) => {
